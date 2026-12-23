@@ -3,8 +3,9 @@
 #
 #   - claw-mock-tools-md — generated at deploy time by the "Build and
 #     apply claw-mock-tools-md ConfigMap" step in deploy.yml, which
-#     concatenates k8s/tools/*.md into a single TOOLS.md key. Mounted
-#     read-only at ~/.openclaw/workspace/TOOLS.md.
+#     concatenates k8s/tools/*.md into a single TOOLS.md key. Written
+#     by render-config into workspace/AGENTS.md (a marked block) and
+#     workspace/tools/TOOLS.md.
 #
 #   - claw-mock-mocking-manuals — generated at deploy time from the
 #     MOCK-*.md files in the repo root. Mounted read-only at

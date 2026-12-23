@@ -5,6 +5,19 @@ capability is wired, look here first. Anything **not** mentioned here is
 **not wired** — surface that to the user instead of inventing tool
 names or pretending you can act.
 
+## Calling `exec`
+
+In code mode, call `exec` directly and pass the limit as
+`timeoutSeconds`:
+
+```js
+const r = await exec({ command: "python3 /tmp/script.py", timeoutSeconds: 120 });
+text(r);
+```
+
+- `tools.exec(...)` does not exist (`ReferenceError: tools is not defined`).
+- `timeout` is rejected (`exec parameter "timeout" is unsupported`).
+
 ## What this image bundles
 
 The container image (built from `builder/Dockerfile`) ships:
