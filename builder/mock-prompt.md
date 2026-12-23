@@ -21,7 +21,7 @@ matters: not every database is Azure SQL/mssql, so use the client
 
 Use your `exec` tool. Connection details are **not** repeated here or in
 the manuals — read "Connecting to the mock databases" in
-`~/.openclaw/workspace/TOOLS.md`, find the section for the engine the
+`~/.openclaw/workspace/tools/TOOLS.md`, find the section for the engine the
 manual names, and use the client listed there. Credentials come from your
 environment and from the workload-identity token already injected into
 your pod; no password exists anywhere.

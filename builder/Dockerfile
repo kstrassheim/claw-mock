@@ -161,6 +161,8 @@ COPY mock-runner.sh     /usr/local/bin/mock-runner
 COPY mermaid-render     /usr/local/bin/mermaid-render
 COPY mock-erd           /usr/local/bin/mock-erd
 COPY mock-prompt.md     /usr/local/share/claw-mock/mock-prompt.md
+# Writes the tools docs into AGENTS.md, for render-config.
+COPY --chmod=0755 sync-agents-md /usr/local/bin/sync-agents-md
 RUN chmod 0755 /usr/local/bin/cron-mock-spawn /usr/local/bin/mock-runner \
                /usr/local/bin/mermaid-render /usr/local/bin/mock-erd \
  && chown -R 1000:1000 /usr/local/share/claw-mock

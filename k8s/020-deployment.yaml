@@ -181,9 +181,6 @@ spec:
           volumeMounts:
             - name: workspace
               mountPath: /home/node/.openclaw
-            - name: tools-md
-              mountPath: /home/node/.openclaw/workspace/TOOLS.md
-              subPath: TOOLS.md
             - name: mocking-manuals
               mountPath: /home/node/.openclaw/workspace/MOCK
             - name: skill-mocker
@@ -216,6 +213,13 @@ spec:
               mountPath: /template
             - name: render-scripts
               mountPath: /scripts
+            # The tools docs, which render-config writes into the workspace.
+            # Mounted outside it on purpose: openclaw retired
+            # workspace/TOOLS.md, and doctor cannot remove a mounted one, so
+            # it would copy it into AGENTS.md again on every change.
+            - name: tools-md
+              mountPath: /opt/claw-tools-md
+              readOnly: true
             - name: workspace
               mountPath: /home/node/.openclaw
           resources:
@@ -246,9 +250,6 @@ spec:
           volumeMounts:
             - name: workspace
               mountPath: /home/node/.openclaw
-            - name: tools-md
-              mountPath: /home/node/.openclaw/workspace/TOOLS.md
-              subPath: TOOLS.md
             - name: mocking-manuals
               mountPath: /home/node/.openclaw/workspace/MOCK
             - name: skill-mocker
@@ -290,9 +291,6 @@ spec:
             # every restart).
             - name: workspace
               mountPath: /home/node/.openclaw
-            - name: tools-md
-              mountPath: /home/node/.openclaw/workspace/TOOLS.md
-              subPath: TOOLS.md
             # Mocking manuals, read by the bot at the start of every
             # hourly mock run. ConfigMap content is generated at deploy
             # time from the MOCK-*.md files in the repo root.

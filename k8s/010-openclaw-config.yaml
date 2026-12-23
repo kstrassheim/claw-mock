@@ -103,6 +103,38 @@ data:
       exit 1
     fi
 
+    # The tools documentation, written into the workspace twice:
+    #
+    #   AGENTS.md       - what the agent is given on every turn. openclaw
+    #                     retired TOOLS.md: it is no longer loaded, and doctor
+    #                     (migrate-state) imports one it finds by ADDING it to
+    #                     AGENTS.md, so every edit left another full copy
+    #                     behind. sync-agents-md replaces one marked block.
+    #   tools/TOOLS.md  - the file mock-prompt.md and the manuals point to. A
+    #                     regular file, because openclaw's read tool refuses
+    #                     the symlinks of a ConfigMap mount; in tools/, because
+    #                     doctor takes a TOOLS.md in the workspace root away.
+    _ws=/home/node/.openclaw/workspace
+    _doc=/opt/claw-tools-md/TOOLS.md
+    if [ -s "$_doc" ]; then
+      mkdir -p "$_ws/tools"
+      cp -f "$_doc" "$_ws/tools/TOOLS.md"
+      _rc=0
+      python3 /usr/local/bin/sync-agents-md "$_ws/AGENTS.md" "$_doc" \
+        /home/node/.openclaw/backups/tools-md-migration || _rc=$?
+      # 3 = no AGENTS.md yet (a fresh workspace). Hand the document over as
+      # TOOLS.md this once: doctor imports it next, and the following start
+      # turns that import into the managed block.
+      if [ "$_rc" = 3 ]; then
+        cp -f "$_doc" "$_ws/TOOLS.md"
+        echo "[tools] no AGENTS.md yet - left TOOLS.md for doctor to import"
+      elif [ "$_rc" != 0 ]; then
+        echo "[tools] WARNING: AGENTS.md not updated (exit $_rc) - the agent keeps the previous docs" >&2
+      fi
+    else
+      echo "[tools] WARNING: $_doc is missing or empty - leaving the docs as they are" >&2
+    fi
+
     cp /template/openclaw.json /tmp/openclaw.json
 
     # Write the rendered config to the openclaw home dir on the PVC,

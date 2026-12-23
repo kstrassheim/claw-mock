@@ -535,6 +535,9 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
+      - name: The tools docs land in AGENTS.md exactly once
+        run: python3 builder/tests/test_sync_agents_md.py
+
       - name: Build Docker image (no push)
         uses: docker/build-push-action@v7
         with:
